@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zikao TV – News</title>
+<meta name="description" content="Read the latest Nigerian news updates, public notices, and verified schedules from Zikao TV.">
 <style>
 :root{--bg:#F1F4F7;--card:#fff;--ink:#101C26;--mute:#566776;--line:#D9E0E6;--blue:#0B8A3E;--onblue:#fff;--yel:#D9302C;--onyel:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C141B;--card:#15212B;--ink:#EAF0F5;--mute:#93A5B4;--line:#26343F;--blue:#3FC472;--onblue:#06140B}}
@@ -48,6 +49,7 @@ article p{max-width:68ch}
 .back{display:inline-block;margin-top:16px;font-weight:600;color:var(--blue)}
 .share{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .share a,.share button{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;border-radius:999px;text-decoration:none;cursor:pointer}
+.latest-updates{margin:10px 0 16px}.latest-updates a{display:inline-block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;color:var(--ink);font-weight:700;padding:7px 12px}
 footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mute);font-size:14px}
 </style>
 </head>
@@ -61,6 +63,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mute);fo
 <div class="ticker" aria-hidden="true"><span class="live">LATEST</span><div class="run" id="run"></div></div>
 <main class="wrap">
   <nav id="nav" aria-label="Categories"></nav>
+  <p class="latest-updates"><a href="/updates/">Latest Updates</a></p>
   <div id="view"></div>
 </main>
 <footer><div class="wrap">© <span id="yr"></span> Zikao TV. News first on Facebook, in full here.</div></footer>

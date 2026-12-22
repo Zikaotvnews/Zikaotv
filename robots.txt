@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://zikaotv.com.ng/sitemap.xml
