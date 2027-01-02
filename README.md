@@ -34,3 +34,43 @@ python3 tests/check_homepage_browser.py
 ```
 
 A crawlable static HTML link makes discovery less dependent on JavaScript rendering; it does not guarantee Google indexing or rankings.
+
+## GitHub Actions publication gate
+
+The publishing workflow is `.github/workflows/publishing.yml`. It runs the
+non-mutating `bash scripts/validate_publication.sh` on every pull request to
+`main`, a push to `main`, or a manual Actions run. The wrapper checks the
+committed homepage **before** running the unit, static HTTP and category
+tests. It does not regenerate the homepage in CI; regenerate it locally before
+staging, then commit the generated result. Additional unit checks compare the
+article inventory to the archive/sitemap and verify canonical URLs, headings,
+dates, bylines, named source links and photo credits.
+
+The Actions runner also installs Chromium and runs the existing real-browser
+regression check. Any validation failure prevents the dependent deployment
+job. The site artifact is built from committed files only, preserving existing
+root files, archive, assets, updates, scripts/tests and CNAME; repository
+metadata and Actions configuration are excluded. A manual workflow run only
+validates by default: explicitly select `publish` on `main` to deploy.
+
+**One-time activation:** in Settings → Pages, select **GitHub Actions** as the
+publishing source only after the hosted validation run passes. Preserve the
+existing custom domain and HTTPS settings. Configure the `github-pages`
+environment to allow deployment from `main` only. A separate validation
+workflow does not block built-in branch-source Pages deployments.
+
+After activation, an invalid direct push can still enter `main`, but it cannot
+deploy through this workflow. To block such commits from `main` itself,
+require pull requests, an up-to-date successful **Publishing validation**
+status check, and no administrative bypass in the branch rules (subject to
+repository permissions and plan). First migrate the routine publisher from
+direct pushes to validated pull requests; do not activate a rule that breaks
+the existing publishing process. Actions-token pushes may not trigger another
+workflow; verify the publishing identity and trigger before switching. If
+deployment fails, preserve the last good live site; investigate the failed
+run and revalidate the corrected commit rather than bypassing checks.
+
+The automated tests verify structure and local behavior, not factual accuracy,
+external source availability, legal image rights or search indexing. Verify
+the actual public article, homepage, archive, sitemap and cover after release
+before preparing its Facebook counterpart.
